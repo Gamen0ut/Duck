@@ -1,10 +1,11 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 // Destructive-action button: the first click arms it (red, "Click again to
 // confirm"), a second click within 3 s emits confirmed(). Otherwise it disarms.
-DankButton {
+DButton {
     id: root
 
     property string idleText: ""
