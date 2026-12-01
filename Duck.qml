@@ -3,6 +3,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 import "DuckStats.js" as Stats
 import "Birds.js" as Birds
 import "Input.js" as Input
@@ -198,13 +199,13 @@ PluginComponent {
     }
 
     // ── Tooltip ───────────────────────────────────────────
-    // DankTooltip is its own layer window positioned in screen coordinates,
+    // DTooltip is its own layer window positioned in screen coordinates,
     // so it isn't clipped by the bar (same approach as DMS's Vpn widget).
 
     Loader {
         id: tooltipLoader
         active: false
-        sourceComponent: DankTooltip {}
+        sourceComponent: DTooltip {}
     }
 
     function showTooltip(item) {
@@ -448,7 +449,7 @@ PluginComponent {
                     }
                 }
 
-                DankButtonGroup {
+                DButtonGroup {
                     anchors.horizontalCenter: parent.horizontalCenter
                     visible: popout.tabs.length > 1
                     buttonHeight: 32
@@ -476,7 +477,7 @@ PluginComponent {
                         onBirdClicked: root.quack()
                     }
 
-                    DankListView {
+                    DListView {
                         anchors.fill: parent
                         visible: popout.tab === "history"
                         clip: true
@@ -512,7 +513,7 @@ PluginComponent {
                         }
                     }
 
-                    DankFlickable {
+                    DFlickable {
                         anchors.fill: parent
                         visible: popout.tab === "achievements"
                         clip: true
@@ -531,17 +532,17 @@ PluginComponent {
                     anchors.horizontalCenter: parent.horizontalCenter
                     spacing: Theme.spacingS
 
-                    DankButton {
+                    DButton {
                         text: "Feed"
                         iconName: "bakery_dining"
                         onClicked: root.feed()
                     }
-                    DankButton {
+                    DButton {
                         text: "Random bird"
                         iconName: "casino"
                         onClicked: root.runAction("randomBird")
                     }
-                    DankButton {
+                    DButton {
                         text: "Settings"
                         iconName: "settings"
                         onClicked: {
